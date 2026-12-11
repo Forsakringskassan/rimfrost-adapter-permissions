@@ -51,7 +51,7 @@ public class PermissionsAdapterTest
    void testHasSidPermissionReturnsTrue() throws PermissionsException
    {
       server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalTo("{\"idTyp\":\"KORTNUMMER\",\"idVarde\":\"123456789\"}"))
+            .withRequestBody(WireMock.equalTo("{\"anvandare\":{\"typId\":\"KORTNUMMER\",\"varde\":\"123456789\"}}"))
             .willReturn(WireMock.aResponse().withStatus(200)
                   .withHeader("Content-Type", "application/json")
                   .withBody("true")));
@@ -66,7 +66,7 @@ public class PermissionsAdapterTest
    void testHasSidPermissionReturnsFalse() throws PermissionsException
    {
       server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalTo("{\"idTyp\":\"KORTNUMMER\",\"idVarde\":\"123456789\"}"))
+            .withRequestBody(WireMock.equalTo("{\"anvandare\":{\"typId\":\"KORTNUMMER\",\"varde\":\"123456789\"}}"))
             .willReturn(WireMock.aResponse().withStatus(200)
                   .withHeader("Content-Type", "application/json")
                   .withBody("false")));
@@ -81,7 +81,7 @@ public class PermissionsAdapterTest
    void testHasSidPermissionThrowsNotFound()
    {
       server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalTo("{\"idTyp\":\"KORTNUMMER\",\"idVarde\":\"unknown\"}"))
+            .withRequestBody(WireMock.equalTo("{\"anvandare\":{\"typId\":\"KORTNUMMER\",\"varde\":\"unknown\"}}"))
             .willReturn(WireMock.aResponse().withStatus(404)));
 
       var ex = assertThrows(PermissionsException.class, () -> permissionsAdapter.hasSidPermission("KORTNUMMER", "unknown"));
@@ -93,7 +93,7 @@ public class PermissionsAdapterTest
    void testHasSidPermissionThrowsBadRequest()
    {
       server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalTo("{\"idTyp\":\"OGILTIG\",\"idVarde\":\"123456789\"}"))
+            .withRequestBody(WireMock.equalTo("{\"anvandare\":{\"typId\":\"OGILTIG\",\"varde\":\"123456789\"}}"))
             .willReturn(WireMock.aResponse().withStatus(400)));
 
       var ex = assertThrows(PermissionsException.class, () -> permissionsAdapter.hasSidPermission("OGILTIG", "123456789"));
@@ -105,7 +105,7 @@ public class PermissionsAdapterTest
    void testHasSidPermissionThrowsServiceUnavailable()
    {
       server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalTo("{\"idTyp\":\"KORTNUMMER\",\"idVarde\":\"123456789\"}"))
+            .withRequestBody(WireMock.equalTo("{\"anvandare\":{\"typId\":\"KORTNUMMER\",\"varde\":\"123456789\"}}"))
             .willReturn(WireMock.aResponse().withStatus(503)));
 
       var ex = assertThrows(PermissionsException.class, () -> permissionsAdapter.hasSidPermission("KORTNUMMER", "123456789"));
@@ -117,11 +117,27 @@ public class PermissionsAdapterTest
    void testHasSidPermissionThrowsUnexpectedError()
    {
       server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalTo("{\"idTyp\":\"KORTNUMMER\",\"idVarde\":\"123456789\"}"))
+            .withRequestBody(WireMock.equalTo("{\"anvandare\":{\"typId\":\"KORTNUMMER\",\"varde\":\"123456789\"}}"))
             .willReturn(WireMock.aResponse().withStatus(500)));
 
       var ex = assertThrows(PermissionsException.class, () -> permissionsAdapter.hasSidPermission("KORTNUMMER", "123456789"));
       assertEquals(PermissionsException.ErrorType.UNEXPECTED_ERROR, ex.getErrorType());
+   }
+
+   @Test
+   @DisplayName("PERM-FR-02.1: hasSidPermission sends the identity as anvandare: Idtyp {typId, varde}")
+   void testHasSidPermissionSendsAnvandareIdtyp() throws PermissionsException
+   {
+      server.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
+            .willReturn(WireMock.aResponse().withStatus(200)
+                  .withHeader("Content-Type", "application/json")
+                  .withBody("true")));
+
+      permissionsAdapter.hasSidPermission("KORTNUMMER", "123456789");
+
+      server.verify(1, WireMock.postRequestedFor(WireMock.urlPathEqualTo("/hasSidPermission"))
+            .withRequestBody(WireMock.equalToJson(
+                  "{\"anvandare\":{\"typId\":\"KORTNUMMER\",\"varde\":\"123456789\"}}", false, false)));
    }
 
 }
