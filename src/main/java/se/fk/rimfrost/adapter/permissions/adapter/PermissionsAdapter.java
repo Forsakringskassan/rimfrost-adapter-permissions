@@ -17,6 +17,7 @@ import org.glassfish.jersey.client.proxy.WebResourceFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import se.fk.rimfrost.permissions.jaxrsspec.controllers.generatedsource.PermissionControllerApi;
+import se.fk.rimfrost.permissions.jaxrsspec.controllers.generatedsource.model.Idtyp;
 import se.fk.rimfrost.permissions.jaxrsspec.controllers.generatedsource.model.SidPermissionRequest;
 
 /**
@@ -67,41 +68,43 @@ public class PermissionsAdapter
    /**
     * Returns whether the given user has SID-behörighet.
     *
-    * @param idTyp   the identity type
-    * @param idVarde the identity value
+    * <p>The identity is sent as {@code {"anvandare":{"typId":…,"varde":…}}}.
+    *
+    * @param typId the identity type
+    * @param varde the identity value
     * @return {@code true} if the user has SID-behörighet, otherwise {@code false}
     * @throws PermissionsException if the permissions service returns an error or is unreachable
     */
-   public boolean hasSidPermission(String idTyp, String idVarde) throws PermissionsException
+   public boolean hasSidPermission(String typId, String varde) throws PermissionsException
    {
       try
       {
-         var request = new SidPermissionRequest(idTyp, idVarde);
+         var request = new SidPermissionRequest(new Idtyp(typId, varde));
          return permissionsClient.hasSidPermission(request);
       }
       catch (ProcessingException ex)
       {
-         var message = "Unexpected error when checking SID permission for idTyp=" + idTyp + ", idVarde=" + idVarde;
+         var message = "Unexpected error when checking SID permission for typId=" + typId + ", varde=" + varde;
          LOGGER.error(message, ex);
          throw new PermissionsException(PermissionsException.ErrorType.UNEXPECTED_ERROR, message, ex);
       }
       catch (WebApplicationException ex)
       {
-         throw toPermissionsException(ex, idTyp, idVarde);
+         throw toPermissionsException(ex, typId, varde);
       }
    }
 
-   private PermissionsException toPermissionsException(WebApplicationException ex, String idTyp, String idVarde)
+   private PermissionsException toPermissionsException(WebApplicationException ex, String typId, String varde)
    {
       return switch (ex.getResponse().getStatus())
       {
          case 404 -> {
-            var message = "User not found for idTyp=" + idTyp + ", idVarde=" + idVarde;
+            var message = "User not found for typId=" + typId + ", varde=" + varde;
             LOGGER.error(message, ex);
             yield new PermissionsException(PermissionsException.ErrorType.NOT_FOUND, message, ex);
          }
          case 400 -> {
-            var message = "Bad request when checking SID permission for idTyp=" + idTyp + ", idVarde=" + idVarde;
+            var message = "Bad request when checking SID permission for typId=" + typId + ", varde=" + varde;
             LOGGER.error(message, ex);
             yield new PermissionsException(PermissionsException.ErrorType.BAD_REQUEST, message, ex);
          }
@@ -111,7 +114,7 @@ public class PermissionsAdapter
             yield new PermissionsException(PermissionsException.ErrorType.SERVICE_UNAVAILABLE, message, ex);
          }
          default -> {
-            var message = "Unexpected error when checking SID permission for idTyp=" + idTyp + ", idVarde=" + idVarde;
+            var message = "Unexpected error when checking SID permission for typId=" + typId + ", varde=" + varde;
             LOGGER.error(message, ex);
             yield new PermissionsException(PermissionsException.ErrorType.UNEXPECTED_ERROR, message, ex);
          }
