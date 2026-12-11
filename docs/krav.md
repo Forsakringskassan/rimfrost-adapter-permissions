@@ -20,5 +20,5 @@ som ett typat Java-API för konsumenter inom Rimfrost.
 
 ### PERM-FR-02 — Identitet i anropet till permissions-tjänsten
 
-- **PERM-FR-02.1** Adaptern ska skicka identiteten som `{"anvandare":{"typId":…,"varde":…}}` enligt `SidPermissionRequest` i rimfrost-service-permissions-openapi 1.0.0 (IDN-FR-04.3).
-- **PERM-FR-02.2** Adapterns publika API `hasSidPermission(String typId, String varde)` ska vara oförändrat, så att konsumenterna bara behöver lyfta versionen (IDN-FR-04.3).
+- **PERM-FR-02.1** Adaptern ska skicka identiteten som `{"anvandare":{"typId":…,"varde":…}}` enligt `SidPermissionRequest` i rimfrost-service-permissions-openapi 1.0.0 (IDN-FR-04.3). Wire-formatet är brytande, så rimfrost-service-permissions med 1.0.0 ska vara driftsatt innan konsumenterna lyfter till den här adapterversionen.
+- **PERM-FR-02.2** Adapterns publika API `hasSidPermission(String typId, String varde)` ska vara oförändrat, så att konsumenternas produktionskod bara behöver lyfta versionen (IDN-FR-04.3). Konsumenternas teststubbar som matchar på request-bodyn (t.ex. `$.idVarde`) måste uppdateras till `$.anvandare.varde`.
