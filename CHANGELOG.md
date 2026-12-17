@@ -2,6 +2,29 @@
 
 Changelog of rimfrost-adapter-permissions.
 
+## 0.1.0 (2026-12-11)
+
+### Features
+
+-  send anvandare Idtyp in SidPermissionRequest, keep public API (FKPOC-1607) ([0332c](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/0332ccee31fc5c8) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  address review comments (FKPOC-1607) ([4ac99](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/4ac998c3e424d6d) LisaWedin_Ductus)  
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.2 ([fb9b8](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/fb9b82ca55328cc) renovate[bot])  
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.1.2 ([4cc05](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/4cc05379d71874c) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([6b7f3](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/6b7f3fe090d39c5) renovate[bot])  
+### Other changes
+
+
+## rimfrost-1_3 (2026-11-15)
+
+### Dependency updates
+
+- update dependency org.apache.maven.plugins:maven-compiler-plugin to v3.16.0 ([8eb9d](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/8eb9d37b85f2156) renovate[bot])  
 ## 0.0.4 (2026-11-11)
 
 ### Bug Fixes
