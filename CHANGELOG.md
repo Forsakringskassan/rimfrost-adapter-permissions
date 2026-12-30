@@ -2,6 +2,15 @@
 
 Changelog of rimfrost-adapter-permissions.
 
+## 0.2.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([91f6e](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/91f6e321bcc55dc) Ulf Slunga)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([a9f54](https://github.com/Forsakringskassan/rimfrost-adapter-permissions/commit/a9f549b50e66dd4) renovate[bot])  
 ## 0.1.0 (2026-12-11)
 
 ### Features
